@@ -126,15 +126,12 @@ a{color:inherit}
 .produto__desc{flex:1;font-size:max(.95rem,4cqw);line-height:1.5;color:var(--desc-card)}
 .produto__acao{flex:none}
 
-/* botão de adicionar: uma cor só (preto), sem sombra; no hover preenche e o ícone toma a cor do card */
-.cesta{display:grid;place-items:center;width:max(16cqw,48px);height:max(11cqw,44px);border:2px solid var(--preto);border-radius:2.4cqw;cursor:pointer;
-  background:transparent;color:var(--preto);transition:background .2s,color .2s}
-.cesta:hover,.cesta:focus-visible{background:var(--preto);color:var(--cartao-bg)}
-.cesta svg{width:max(8.5cqw,30px);height:auto}
+.cesta{display:grid;place-items:center;width:max(16cqw,48px);height:max(11cqw,44px);border:0;border-radius:2.4cqw;cursor:pointer;
+  background:var(--cesta-bg);color:var(--cesta-cor);box-shadow:0 2.4cqw 4cqw var(--cesta-sombra);transition:transform .15s,background .2s}
+.cesta:hover{transform:translateY(-2px)}
+.cesta svg{width:max(6.5cqw,24px);height:auto}
 .cartao .stepper{background:transparent;border:2px solid var(--preto);padding:.1rem}
-.cartao .stepper__btn{background:transparent;color:var(--preto)}
-.cartao .stepper__btn:hover{background:var(--preto);color:var(--cartao-bg)}
-.cartao .stepper__qtd{color:var(--preto)}
+.cartao .stepper__btn{background:var(--cesta-bg);color:var(--cesta-cor)}
 
 /* ---------- contador (também usado na sacola) ---------- */
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:var(--preto);border:2px solid var(--amarelo);border-radius:999px;padding:.15rem}
