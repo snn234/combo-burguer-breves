@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combos Burguer Breves | Hamburgueria delivery em Breves-PA</title>
+  <meta name="description" content="Combos Burguer: hambúrguer, batata e combos com delivery em Breves-PA. Peça pelo WhatsApp todos os dias, das 19h às 23h.">
+  <meta name="theme-color" content="#080909">
+  <link rel="icon" href="assets/logo-provisoria.png" type="image/png">
+  <link rel="preload" as="image" href="assets/combo-1-recorte-g.webp" imagesrcset="assets/combo-1-recorte-p.webp 560w, assets/combo-1-recorte-g.webp 1000w" imagesizes="(min-width:900px) 640px, 94vw">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <nav class="topo__barra" aria-label="Principal">
+      <a class="topo__logo" href="#inicio" aria-label="Combos Burguer, início">
+        <!-- LOGO PROVISÓRIA (baixa resolução). Trocar pelo arquivo original do cliente. -->
+        <img src="assets/logo-provisoria.png" width="56" height="56" alt="Combos Burguer Delivery">
+      </a>
+      <ul class="topo__links">
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#combos">Combos</a></li>
+        <li><a href="#burguers">Burguers</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a class="btn btn--amarelo btn--pequeno" href="https://wa.me/5591992547212?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir agora</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-fundo">
+    <section class="hero" id="inicio">
+      <p class="hero__status" id="status" role="status">Delivery todos os dias · 19h às 23h</p>
+
+      <div class="hero__palco">
+        <h1 class="hero__titulo">
+          <span class="hero__palavra">Combos</span>
+          <span class="hero__faixa">Burguer</span>
+        </h1>
+        <img class="hero__prato" src="assets/combo-1-recorte-g.webp"
+             srcset="assets/combo-1-recorte-p.webp 560w, assets/combo-1-recorte-g.webp 1000w"
+             sizes="(min-width:900px) 640px, 94vw" width="1000" height="668"
+             alt="Combo 1 do Combos Burguer: hambúrguer com muçarela e calabresa, batata frita, calabresa e salgados">
+      </div>
+
+      <div class="hero__info">
+        <h2 class="hero__produto">Combo 1</h2>
+        <p class="hero__sub">Muçarela e calabresa</p>
+        <p class="hero__desc">1 burguer no pão brioche, 100g de carne defumada, queijo muçarela e calabresa. Com batata, salgados e maionese caseira.</p>
+        <div class="hero__compra">
+          <span class="preco preco--grande">R$ 37,00</span>
+          <button type="button" class="btn btn--amarelo" data-add="combo-1-mucarela-calabresa"><span class="btn__txt">Adicionar</span> <span class="btn__seta" aria-hidden="true">+</span></button>
+        </div>
+      </div>
+
+      <ul class="hero__vizinhos" aria-label="Outros itens do cardápio">
+        <li><a href="#combos"><img src="assets/produtos/combo-2.jpg" width="96" height="64" alt=""><span>Combo 2</span></a></li>
+        <li><a href="#burguers"><img src="assets/produtos/burguer-centro.jpg" width="96" height="64" alt=""><span>Burguer Centro</span></a></li>
+      </ul>
+
+      <ul class="hero__social" aria-label="Redes">
+        <li><a href="https://www.instagram.com/combos.burguer.breves/" target="_blank" rel="noopener" aria-label="Instagram do Combos Burguer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        <li><a href="https://wa.me/5591992547212" target="_blank" rel="noopener" aria-label="WhatsApp do Combos Burguer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.3A8.5 8.5 0 1 1 8.5 18.7L4 20z"/></svg></a></li>
+      </ul>
+    </section>
+    </div>
+
+    <section class="compra" id="cardapio" aria-labelledby="compra-titulo">
+      <header class="compra__cab">
+        <h2 id="compra-titulo">Monte seu pedido</h2>
+        <svg class="traco" viewBox="0 0 220 14" width="220" height="14" aria-hidden="true" preserveAspectRatio="none"><path d="M3 9 C 40 2, 70 12, 110 6 S 190 3, 217 8" fill="none" stroke="#FFC400" stroke-width="5" stroke-linecap="round"/></svg>
+        <p>Escolha, adicione e mande pelo WhatsApp. Somente delivery, todos os dias das 19h às 23h.</p>
+        <nav class="compra__abas" aria-label="Categorias do cardápio">
+          <a href="#combos">Combos</a>
+          <a href="#burguers">Burguers</a>
+        </nav>
+      </header>
+      <div id="produtos"></div>
+      <p class="compra__final"><a class="botao-final" href="https://wa.me/5591992547212?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir pelo WhatsApp</a></p>
+      <noscript><p class="compra__aviso">Ative o JavaScript para montar o pedido, ou chame direto no <a href="https://wa.me/5591992547212" target="_blank" rel="noopener">WhatsApp (91) 99254-7212</a>.</p></noscript>
+      <p class="compra__nota">PROVISÓRIO: fotos recortadas dos stories do Instagram (exceto o Combo 1 muçarela e calabresa); nomes dos três "Combo 1" e valores a confirmar com o cliente.</p>
+    </section>
+  </main>
+
+  <footer class="rodape" id="contato">
+    <h2>Contato</h2>
+    <p>WhatsApp: <a href="https://wa.me/5591992547212" target="_blank" rel="noopener">(91) 99254-7212</a></p>
+    <p>Somente delivery · Todos os dias, das 19h às 23h</p>
+    <p>Instagram: <a href="https://www.instagram.com/combos.burguer.breves/" target="_blank" rel="noopener">@combos.burguer.breves</a></p>
+    <p class="rodape__nota">Endereço: pendente (cliente ainda não informou).</p>
+  </footer>
+
+  <button type="button" class="barra-sacola" id="barra-sacola" hidden>
+    <span id="barra-sacola-texto"></span> <span aria-hidden="true">→</span>
+  </button>
+
+  <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+    <form id="sacola-form" class="sacola__form">
+      <header class="sacola__cab">
+        <h2 id="sacola-titulo">Seu pedido</h2>
+        <button type="button" class="sacola__fechar" data-fechar aria-label="Fechar pedido">×</button>
+      </header>
+
+      <ul class="sacola__lista" id="sacola-lista"></ul>
+      <p class="sacola__total"><span>Total dos itens</span> <strong class="preco" id="sacola-total">R$ 0,00</strong></p>
+      <p class="sacola__aviso">A entrega não está somada. O valor é confirmado com você no WhatsApp.</p>
+
+      <label for="f-nome">Seu nome</label>
+      <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="60">
+
+      <label for="f-end">Endereço de entrega (rua, número e bairro)</label>
+      <input id="f-end" name="endereco" type="text" autocomplete="street-address" required maxlength="140">
+
+      <label for="f-ref">Ponto de referência <span>(opcional)</span></label>
+      <input id="f-ref" name="ref" type="text" maxlength="100">
+
+      <label for="f-obs">Observações <span>(opcional)</span></label>
+      <textarea id="f-obs" name="obs" rows="2" maxlength="200"></textarea>
+
+      <button type="submit" class="btn btn--amarelo btn--cheio">Enviar pedido pelo WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="sacola__nota">Ao enviar, o WhatsApp abre com o pedido pronto. Seus dados vão só nessa mensagem; o site não guarda nada.</p>
+    </form>
+  </dialog>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
