@@ -89,7 +89,7 @@
     return box;
   }
 
-  var CESTA = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h17l-1.6 8.6a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.5 10z"/><path d="M8 10l3-6M16 10l-3-6M9.5 13.5v3.5M14.5 13.5v3.5"/></svg>';
+  var CESTA = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.1 11a1.5 1.5 0 0 1-1.5 1.3H7.6a1.5 1.5 0 0 1-1.5-1.3L5 8.5z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/><path d="M12 12.2v4.6M9.7 14.5h4.6"/></svg>';
 
   function cartao(p) {
     var recorte = p.ajuste === 'recorte';

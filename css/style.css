@@ -126,12 +126,15 @@ a{color:inherit}
 .produto__desc{flex:1;font-size:max(.95rem,4cqw);line-height:1.5;color:var(--desc-card)}
 .produto__acao{flex:none}
 
-.cesta{display:grid;place-items:center;width:max(16cqw,48px);height:max(11cqw,44px);border:0;border-radius:2.4cqw;cursor:pointer;
-  background:var(--cesta-bg);color:var(--cesta-cor);box-shadow:0 2.4cqw 4cqw var(--cesta-sombra);transition:transform .15s,background .2s}
-.cesta:hover{transform:translateY(-2px)}
-.cesta svg{width:max(6.5cqw,24px);height:auto}
+/* botão de adicionar: uma cor só (preto), sem sombra; no hover preenche e o ícone toma a cor do card */
+.cesta{display:grid;place-items:center;width:max(16cqw,48px);height:max(11cqw,44px);border:2px solid var(--preto);border-radius:2.4cqw;cursor:pointer;
+  background:transparent;color:var(--preto);transition:background .2s,color .2s}
+.cesta:hover,.cesta:focus-visible{background:var(--preto);color:var(--cartao-bg)}
+.cesta svg{width:max(8.5cqw,30px);height:auto}
 .cartao .stepper{background:transparent;border:2px solid var(--preto);padding:.1rem}
-.cartao .stepper__btn{background:var(--cesta-bg);color:var(--cesta-cor)}
+.cartao .stepper__btn{background:transparent;color:var(--preto)}
+.cartao .stepper__btn:hover{background:var(--preto);color:var(--cartao-bg)}
+.cartao .stepper__qtd{color:var(--preto)}
 
 /* ---------- contador (também usado na sacola) ---------- */
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:.4rem;background:var(--preto);border:2px solid var(--amarelo);border-radius:999px;padding:.15rem}
@@ -168,10 +171,19 @@ body.com-barra{padding-bottom:5.5rem}
 .sacola .btn--cheio{margin-top:.8rem}
 
 /* ---------- rodapé (escuro) ---------- */
-.rodape{background:var(--preto) var(--giz);background-size:22px 22px;color:var(--branco);padding:2.5rem max(1rem,calc((100% - 1100px)/2)) 3rem;text-align:center;display:grid;gap:.4rem}
-.rodape h2{font:400 2.2rem var(--titulo);text-transform:uppercase;color:var(--amarelo)}
-.rodape a{color:var(--amarelo);font-weight:700}
-.rodape__nota{opacity:.8;font-size:.9rem}
+.rodape{background:var(--preto);color:var(--branco);padding:3rem max(1.2rem,calc((100% - 1100px)/2)) 1.6rem;text-align:center}
+.rodape__grade{display:grid;gap:2.2rem;padding-bottom:2.2rem}
+.rodape h2{font:400 1.5rem var(--titulo);text-transform:uppercase;letter-spacing:.06em;color:var(--amarelo);margin-bottom:.5rem}
+.rodape p{color:rgba(245,245,245,.82)}
+.rodape a{color:var(--branco);font-weight:700;text-underline-offset:4px}
+.rodape a:hover{color:var(--amarelo)}
+.rodape__marca img{margin:0 auto .6rem;border-radius:50%}
+.rodape__nome{font:400 1.7rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:var(--branco)!important}
+.rodape__zap{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.2rem;margin-bottom:.6rem;background:var(--amarelo);color:var(--preto)!important;border-radius:4px;text-decoration:none;font-weight:800}
+.rodape__zap:hover{background:#ffd23d;color:var(--preto)!important}
+.rodape__hora{font:400 2rem/1.1 var(--titulo);color:var(--branco)!important}
+.rodape__base{display:flex;flex-direction:column;align-items:center;gap:.2rem;border-top:1px solid rgba(245,245,245,.14);padding-top:1.2rem;font-size:.9rem}
+.rodape__nota{margin-top:.8rem;font-size:.8rem;opacity:.6}
 
 /* ---------- celular: 2 produtos por linha (card compacto) ---------- */
 @media (max-width:599px){
@@ -219,8 +231,13 @@ body.com-barra{padding-bottom:5.5rem}
 .pular:focus{top:.5rem}
 .topo{transition:box-shadow .25s}
 .topo--rolou{box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.rodape__topo{justify-self:center;margin-top:.6rem;display:inline-flex;align-items:center;min-height:44px;font:400 1rem var(--titulo);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--branco)!important}
-.rodape__topo:hover{color:var(--amarelo)!important}
+.rodape__topo{display:inline-flex;align-items:center;min-height:44px;font:400 1rem var(--titulo)!important;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+@media (min-width:760px){
+  .rodape{text-align:left}
+  .rodape__grade{grid-template-columns:1.3fr 1.2fr 1fr;gap:3rem}
+  .rodape__marca img{margin-left:0}
+  .rodape__base{flex-direction:row;justify-content:space-between}
+}
 @media (max-width:599px){
   .grade .produto:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .4rem)}
 }
