@@ -34,8 +34,8 @@ a{color:inherit}
 .topo{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--preto);border-bottom:1px solid rgba(245,245,245,.12);padding:.3rem .75rem}
 .topo__barra{max-width:1200px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--branco)}
 .topo__logo img{width:48px;height:48px;border-radius:50%;display:block}
-.topo__links{display:none;list-style:none;gap:2rem}
-.topo__links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:400 1.05rem var(--titulo);text-transform:uppercase;letter-spacing:.08em}
+.topo__links{display:flex;list-style:none;gap:.85rem}
+.topo__links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:400 .95rem var(--titulo);text-transform:uppercase;letter-spacing:.05em}
 .topo__links a:hover,.topo__links a[aria-current="true"]{color:var(--amarelo)}
 
 /* ---------- hero (faixa escura) ---------- */
@@ -168,6 +168,18 @@ body.com-barra{padding-bottom:5.5rem}
 .rodape a{color:var(--amarelo);font-weight:700}
 .rodape__nota{opacity:.8;font-size:.9rem}
 
+/* ---------- celular: 2 produtos por linha (card compacto) ---------- */
+@media (max-width:599px){
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem .8rem}
+  .cartao{display:flex;flex-direction:column;padding-bottom:.8rem}
+  .cartao__preco{position:static!important;display:inline-grid;align-self:flex-start;min-width:0;height:auto;padding:.3rem .55rem;border-radius:6px;font-size:.95rem;margin-bottom:.4rem}
+  .produto__nome{font-size:.95rem;padding:0}
+  .cartao__rodape{flex-direction:column;align-items:stretch;gap:.4rem;margin-top:auto;padding-top:.3rem}
+  .produto__desc{font-size:.8rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .produto__acao{align-self:flex-end}
+  .cartao .stepper{gap:.2rem}
+}
+
 /* ---------- telas maiores ---------- */
 @media (min-width:600px) and (max-width:999px){
   .grade{grid-template-columns:repeat(4,1fr)}
@@ -177,7 +189,8 @@ body.com-barra{padding-bottom:5.5rem}
 @media (min-width:900px){
   .topo{padding:.4rem 2rem}
   .topo__barra{position:relative}
-  .topo__links{display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .topo__links{gap:2rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .topo__links a{font-size:1.05rem;letter-spacing:.08em}
   .hero-fundo{padding-top:5rem}
   .hero{min-height:820px;padding:2rem 2rem 4rem;text-align:left}
   .hero__status{display:block;width:max-content;margin-inline:auto}
