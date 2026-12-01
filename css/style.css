@@ -1,3 +1,8 @@
+/* Fontes hospedadas no próprio site (sem Google Fonts): mais rápido e sem enviar dados a terceiros */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/anton.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500 800;font-display:swap;src:url(../assets/fonts/montserrat.woff2) format('woff2')}
+@font-face{font-family:'Pacifico';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/pacifico.woff2) format('woff2')}
+
 /* Identidade original do Combos Burguer (identidade/identidade.md) */
 :root{
   --preto:#080909;
@@ -54,7 +59,7 @@ a{color:inherit}
 
 .hero__info{margin-top:1rem;max-width:34rem;margin-inline:auto}
 .hero__produto{font:400 clamp(2.2rem,8vw,3rem)/1 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
-.hero__sub{margin-top:.3rem;color:var(--amarelo);font:400 1.35rem/1.2 'Pacifico',cursive}
+.hero__sub{margin-top:.3rem;color:var(--amarelo);font:400 1.35rem/1.2 var(--frase)}
 .hero__desc{margin-top:.6rem}
 .hero__compra .btn--amarelo{background:none;color:var(--branco);border:0;border-bottom:3px solid var(--amarelo);border-radius:0;min-height:44px;font:400 1.3rem var(--titulo);letter-spacing:.1em;padding:.5rem 0 .3rem;gap:.8rem;transition:color .15s,gap .15s}
 .hero__compra .btn--amarelo .btn__seta{color:var(--amarelo);font-size:1.7rem}
@@ -207,6 +212,43 @@ body.com-barra{padding-bottom:5.5rem}
   .grade{grid-template-columns:repeat(6,1fr)}
   .produto{grid-column:span 2}
   .produto:last-child:nth-child(3n+1){grid-column:3/5}
+}
+
+/* ---------- link de pular para o conteúdo, topo ao rolar, rodapé ---------- */
+.pular{position:absolute;left:.5rem;top:-4rem;z-index:50;background:var(--amarelo);color:var(--preto);padding:.7rem 1rem;font-weight:800;text-decoration:none}
+.pular:focus{top:.5rem}
+.topo{transition:box-shadow .25s}
+.topo--rolou{box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.rodape__topo{justify-self:center;margin-top:.6rem;display:inline-flex;align-items:center;min-height:44px;font:400 1rem var(--titulo);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--branco)!important}
+.rodape__topo:hover{color:var(--amarelo)!important}
+@media (max-width:599px){
+  .grade .produto:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .4rem)}
+}
+
+/* ---------- animações (só para quem não pediu menos movimento) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+  @keyframes entrar{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes pulo{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes riscar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .hero__status{animation:subir .6s .05s both}
+  .hero__palavra{animation:subir .8s .1s cubic-bezier(.2,.7,.2,1) both}
+  .hero__prato{animation:entrar .9s .25s cubic-bezier(.2,.7,.2,1) both,flutuar 6s 1.3s ease-in-out infinite}
+  .hero__info{animation:subir .8s .55s cubic-bezier(.2,.7,.2,1) both}
+  .hero__social{animation:subir .8s .8s both}
+
+  .js .compra__cab .traco path{stroke-dasharray:260;stroke-dashoffset:260;animation:desenhar 1s .2s ease-out forwards;animation-play-state:paused}
+  .js .compra__cab.is-vis .traco path{animation-play-state:running}
+  @keyframes desenhar{to{stroke-dashoffset:0}}
+
+  .produto{transition:transform .25s ease,opacity .5s ease}
+  .produto.revelar{opacity:0;transform:translateY(28px)}
+  .produto.revelar.is-vis{opacity:1;transform:none}
+  @media (hover:hover){.produto.is-vis:hover{transform:translateY(-5px)}}
+  .cesta:active,.stepper__btn:active{transform:scale(.92)}
+  .barra-sacola.bump{animation:pulo .35s ease}
 }
 
 @media (prefers-reduced-motion:reduce){

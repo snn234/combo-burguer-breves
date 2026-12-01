@@ -242,3 +242,41 @@
     marcar(links[0]);
   }
 })();
+
+/* ---------- Detalhes: topo com sombra ao rolar, entrada dos cards, pulo da barra do pedido ---------- */
+(function () {
+  'use strict';
+  var topo = document.querySelector('.topo');
+  if (topo) {
+    var rolar = function () { topo.classList.toggle('topo--rolou', window.scrollY > 8); };
+    window.addEventListener('scroll', rolar, { passive: true });
+    rolar();
+  }
+
+  var movimento = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (movimento && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-vis'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('.produto').forEach(function (p, i) {
+      p.classList.add('revelar');
+      p.style.transitionDelay = (i % 2) * 70 + 'ms';
+      io.observe(p);
+    });
+    var cab = document.querySelector('.compra__cab');
+    if (cab) io.observe(cab);
+  }
+
+  // barra do pedido dá um pulinho quando o total de itens muda
+  var barra = document.getElementById('barra-sacola');
+  var texto = document.getElementById('barra-sacola-texto');
+  if (barra && texto && movimento && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      barra.classList.remove('bump');
+      void barra.offsetWidth;
+      barra.classList.add('bump');
+    }).observe(texto, { childList: true, characterData: true, subtree: true });
+  }
+})();

@@ -8,14 +8,25 @@
   <meta name="theme-color" content="#080909">
   <link rel="icon" href="assets/logo-provisoria.png" type="image/png">
   <link rel="preload" as="image" href="assets/combo-1-recorte-g.webp" imagesrcset="assets/combo-1-recorte-p.webp 560w, assets/combo-1-recorte-g.webp 1000w" imagesizes="(min-width:900px) 640px, 94vw">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anton.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat.woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Combos Burguer">
+  <meta property="og:title" content="Combos Burguer Breves | Hamburgueria delivery em Breves-PA">
+  <meta property="og:description" content="Combos, burguers e batata com delivery em Breves-PA. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Restaurant","name":"Combos Burguer","description":"Hamburgueria somente delivery em Breves, Pará.","servesCuisine":"Hambúrguer","telephone":"+55 91 99254-7212","sameAs":["https://www.instagram.com/combos.burguer.breves/"],"areaServed":{"@type":"City","name":"Breves"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:00","closes":"23:00"}]}
+  </script>
 </head>
 <body>
+  <a class="pular" href="#cardapio">Pular para o cardápio</a>
 
-  <header class="topo">
+  <header class="topo" id="topo-da-pagina">
     <nav class="topo__barra" aria-label="Principal">
       <a class="topo__logo" href="#inicio" aria-label="Combos Burguer, início">
         <!-- LOGO PROVISÓRIA (baixa resolução). Trocar pelo arquivo original do cliente. -->
@@ -88,6 +99,7 @@
     <p>Somente delivery · Todos os dias, das 19h às 23h</p>
     <p>Instagram: <a href="https://www.instagram.com/combos.burguer.breves/" target="_blank" rel="noopener">@combos.burguer.breves</a></p>
     <p class="rodape__nota">Endereço: pendente (cliente ainda não informou).</p>
+    <a class="rodape__topo" href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
   <button type="button" class="barra-sacola" id="barra-sacola" hidden>
