@@ -44,7 +44,10 @@ a{color:inherit}
 .topo__links a:hover,.topo__links a[aria-current="true"]{color:var(--amarelo)}
 
 /* ---------- hero (faixa escura) ---------- */
-.hero-fundo{background:var(--preto);color:var(--branco);padding-top:4.4rem}
+.hero-fundo{position:relative;background:var(--preto);color:var(--branco);padding-top:4.4rem}
+/* borda ondulada (ondas longas, como a alface do hambúrguer) entre a hero e o cardápio */
+.hero-fundo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 34'%3E%3Cpath fill='%23F3F3F3' d='M0 18C107 0 213 0 320 18S533 36 640 18V34H0Z'/%3E%3C/svg%3E") repeat-x left bottom/640px 34px}
 .hero{position:relative;max-width:1280px;margin-inline:auto;padding:1.4rem 1rem 3rem;text-align:center;overflow:clip}
 .hero__status{display:inline-block;color:rgba(245,245,245,.8);font:400 1rem var(--titulo);text-transform:uppercase;letter-spacing:.1em}
 .hero__status::before{content:'';display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--dourado);margin-right:.55em}
