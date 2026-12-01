@@ -9,7 +9,7 @@ window.CATEGORIAS = [
 
 window.PRODUTOS = [
   {
-    id: 'combo-2', categoria: 'combos', nome: 'Combo 2', preco: 55.00, destaque: true, // card amarelo como na referência
+    id: 'combo-2', categoria: 'combos', nome: 'Combo 2', preco: 55.00,
     foto: 'assets/produtos/combo-2.jpg',
     descricao: '2 burguers no pão brioche, 100g de carne defumada cada: um com queijo muçarela, alface, tomate, pepino agridoce, cebola salteada e maionese caseira; outro com salada da casa e maionese caseira. Com batata, calabresa e salgados.'
   },

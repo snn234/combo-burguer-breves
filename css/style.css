@@ -183,8 +183,12 @@ body.com-barra{padding-bottom:5.5rem}
 .rodape a:hover{color:var(--amarelo)}
 .rodape__marca img{margin:0 auto .6rem;border-radius:50%}
 .rodape__nome{font:400 1.7rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:var(--branco)!important}
-.rodape__zap{display:inline-flex;align-items:center;min-height:48px;padding:.4rem 1.2rem;margin-bottom:.6rem;background:var(--amarelo);color:var(--preto)!important;border-radius:4px;text-decoration:none;font-weight:800}
+.rodape__botoes{display:grid;gap:.7rem;width:max-content;max-width:100%;margin-inline:auto}
+.rodape__zap,.rodape__insta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.4rem 1.2rem;border-radius:4px;text-decoration:none;font-weight:800}
+.rodape__zap{background:var(--amarelo);color:var(--preto)!important}
 .rodape__zap:hover{background:#ffd23d;color:var(--preto)!important}
+.rodape__insta{border:2px solid rgba(245,245,245,.5);color:var(--branco)}
+.rodape__insta:hover{border-color:var(--amarelo)}
 .rodape__hora{font:400 2rem/1.1 var(--titulo);color:var(--branco)!important}
 .rodape__base{display:flex;flex-direction:column;align-items:center;gap:.2rem;border-top:1px solid rgba(245,245,245,.14);padding-top:1.2rem;font-size:.9rem}
 .rodape__nota{margin-top:.8rem;font-size:.8rem;opacity:.6}
@@ -240,6 +244,7 @@ body.com-barra{padding-bottom:5.5rem}
   .rodape{text-align:left}
   .rodape__grade{grid-template-columns:1.3fr 1.2fr 1fr;gap:3rem}
   .rodape__marca img{margin-left:0}
+  .rodape__botoes{margin-inline:0}
   .rodape__base{flex-direction:row;justify-content:space-between}
 }
 @media (max-width:599px){
