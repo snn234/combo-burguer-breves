@@ -184,7 +184,7 @@ body.com-barra{padding-bottom:5.5rem}
 .rodape__marca img{margin:0 auto .6rem;border-radius:50%}
 .rodape__nome{font:400 1.7rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:var(--branco)!important}
 .rodape__botoes{display:grid;gap:.7rem;width:max-content;max-width:100%;margin-inline:auto}
-.rodape__zap,.rodape__insta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.4rem 1.2rem;border-radius:4px;text-decoration:none;font-weight:800}
+.rodape__zap,.rodape__insta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.4rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:800}
 .rodape__zap{background:var(--amarelo);color:var(--preto)!important}
 .rodape__zap:hover{background:#ffd23d;color:var(--preto)!important}
 .rodape__insta{border:2px solid rgba(245,245,245,.5);color:var(--branco)}
