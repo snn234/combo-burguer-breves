@@ -98,28 +98,23 @@ a{color:inherit}
 .traco{display:block;margin:.4rem auto 0;width:min(220px,50%);height:auto}
 .compra__cab p{margin-top:.8rem;max-width:42ch;margin-inline:auto}
 .compra__abas{position:sticky;top:5.4rem;z-index:10;display:flex;justify-content:center;gap:.6rem;margin:1.2rem auto 0;width:max-content;max-width:100%;
-  padding:.4rem;background:rgba(243,243,243,.92);backdrop-filter:blur(6px);border-radius:999px}
+  padding:.4rem;background:#f3f3f3;border-radius:999px}
 .compra__abas a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;border-radius:999px;text-decoration:none;background:#fff;
-  font:800 .85rem var(--texto);text-transform:uppercase;letter-spacing:.04em;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  font:800 .85rem var(--texto);text-transform:uppercase;letter-spacing:.04em;border:1px solid rgba(8,9,9,.12)}
 .compra__abas a:hover{background:var(--amarelo)}
 .compra__aviso,.compra__nota{margin-top:1.5rem;text-align:center}
 .compra__nota{font-size:.85rem;border:1px dashed rgba(8,9,9,.45);border-radius:12px;padding:.6rem .9rem}
-.compra__final{margin-top:3rem;text-align:center}
-.botao-final{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.9rem 2.6rem;border-radius:999px;background:var(--amarelo);color:var(--preto);
-  font:800 .95rem var(--texto);text-decoration:none;box-shadow:0 12px 24px rgba(255,196,0,.45);transition:transform .15s}
-.botao-final:hover{transform:translateY(-2px)}
 
 .grupo{margin-top:2.6rem;scroll-margin-top:9.5rem}
 .grupo__cab{display:flex;flex-direction:column;gap:.1rem;margin-bottom:2.6rem}
 .grupo__titulo{font:400 2.2rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
-.grupo__titulo::after{content:"";display:block;width:64px;height:4px;margin-top:.3rem;background:var(--laranja);border-radius:4px}
 .grupo__sub{color:#4a4a4a}
 .grade{display:grid;gap:3.4rem 2rem;grid-template-columns:1fr}
 
 /* ---------- card do produto (formato da referência) ----------
    Tudo em cqw: o card escala inteiro junto com a largura dele. */
 .produto{container-type:inline-size;--cartao-bg:#fff;--texto-card:var(--preto);--desc-card:#5e5e5e;--tile-bg:#f4f4f4;--cesta-bg:var(--amarelo);--cesta-cor:var(--preto);--cesta-sombra:rgba(255,196,0,.5);
-  filter:drop-shadow(0 3.5cqw 5cqw rgba(0,0,0,.09))}
+  filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.07))}
 .produto--destaque,.produto--ativo,.produto:hover,.produto:focus-within{--cartao-bg:var(--amarelo);--desc-card:rgba(8,9,9,.82);--tile-bg:rgba(255,255,255,.45);--cesta-bg:var(--preto);--cesta-cor:var(--amarelo);--cesta-sombra:rgba(8,9,9,.3)}
 .cartao{position:relative;height:100%;min-height:68cqw;padding:38.5cqw 7.7cqw 6.5cqw;color:var(--texto-card)}
 /* parte de cima, com o canto inclinado */
@@ -138,15 +133,15 @@ a{color:inherit}
 .cartao__foto--moldura{left:6cqw;top:3cqw;width:50cqw;height:31cqw}
 .cartao__foto--moldura img{object-fit:cover;border-radius:3.5cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.25)}
 
-.cartao__preco{position:absolute!important;right:4.5cqw;top:17.5cqw;min-width:22cqw;height:15.5cqw;padding:0 2.2cqw;display:grid;place-items:center;
-  background:var(--tile-bg);border-radius:2.6cqw;font:800 5cqw/1 var(--texto);white-space:nowrap}
+.cartao__preco{position:absolute!important;right:4.5cqw;top:17.5cqw;min-width:26cqw;height:16cqw;padding:0 2.2cqw;display:grid;place-items:center;
+  background:var(--tile-bg);border-radius:2.6cqw;font:400 7.4cqw/1 var(--titulo);letter-spacing:.02em;white-space:nowrap}
 .produto__nome{font:800 6cqw/1.2 var(--texto);padding-right:2cqw}
 .cartao__rodape{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw;margin-top:2.6cqw}
 .produto__desc{flex:1;font-size:max(.95rem,4cqw);line-height:1.5;color:var(--desc-card)}
 .produto__acao{flex:none}
 
-.cesta{display:grid;place-items:center;width:max(16cqw,48px);height:max(11cqw,44px);border:0;border-radius:2.4cqw;cursor:pointer;
-  background:var(--cesta-bg);color:var(--cesta-cor);box-shadow:0 2.4cqw 4cqw var(--cesta-sombra);transition:transform .15s,background .2s}
+.cesta{display:grid;place-items:center;width:max(17cqw,52px);height:max(12cqw,48px);border:0;border-radius:2.4cqw;cursor:pointer;
+  background:var(--cesta-bg);color:var(--cesta-cor);box-shadow:none;transition:transform .15s,background .2s}
 .cesta:hover{transform:translateY(-2px)}
 .cesta svg{width:max(6.5cqw,24px);height:auto}
 .cartao .stepper{background:transparent;border:2px solid var(--preto);padding:.1rem}
@@ -211,7 +206,7 @@ body.com-barra{padding-bottom:5.5rem}
 @media (max-width:599px){
   .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem .8rem}
   .cartao{display:flex;flex-direction:column;padding-bottom:.8rem}
-  .cartao__preco{position:static!important;display:inline-grid;align-self:flex-start;min-width:0;height:auto;padding:.3rem .55rem;border-radius:6px;font-size:.95rem;margin-bottom:.4rem}
+  .cartao__preco{position:static!important;display:inline-grid;align-self:flex-start;min-width:0;height:auto;padding:.3rem .6rem .25rem;border-radius:6px;font-size:1.3rem;margin-bottom:.4rem}
   .produto__nome{font-size:.95rem;padding:0}
   .cartao__rodape{flex-direction:column;align-items:stretch;gap:.4rem;margin-top:auto;padding-top:.3rem}
   .produto__desc{font-size:.8rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -272,13 +267,13 @@ body.com-barra{padding-bottom:5.5rem}
 @media (prefers-reduced-motion:no-preference){
   @keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
   @keyframes entrar{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
-  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
   @keyframes pulo{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
   @keyframes riscar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
   .hero__status{animation:subir .6s .05s both}
   .hero__palavra{animation:subir .8s .1s cubic-bezier(.2,.7,.2,1) both}
-  .hero__prato{animation:entrar .9s .25s cubic-bezier(.2,.7,.2,1) both,flutuar 6s 1.3s ease-in-out infinite}
+  .hero__prato{animation:entrar .9s .25s cubic-bezier(.2,.7,.2,1) both}
   .hero__info{animation:subir .8s .55s cubic-bezier(.2,.7,.2,1) both}
   .hero__social{animation:subir .8s .8s both}
 
@@ -295,5 +290,5 @@ body.com-barra{padding-bottom:5.5rem}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.cesta,.botao-final{transition:none}
+  .btn,.cesta{transition:none}
 }
