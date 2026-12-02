@@ -48,15 +48,19 @@ a{color:inherit}
 /* menu em botão no celular */
 .topo__menu{display:none}
 @media (max-width:899px){
-  .js .topo__menu{display:grid;align-content:center;gap:5px;width:48px;height:48px;padding:0 12px;background:none;border:0;cursor:pointer}
+  .topo{padding:.4rem .6rem}
+  .topo__barra{gap:0}
+  .topo__logo img{width:44px;height:44px}
+  .js .topo__menu{order:2;display:grid;align-content:center;gap:5px;width:40px;height:48px;padding:0 9px;background:none;border:0;cursor:pointer}
   .topo__menu span{display:block;height:2px;background:var(--branco);border-radius:2px;transition:transform .2s,opacity .2s}
   .topo--menu .topo__menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   .topo--menu .topo__menu span:nth-child(2){opacity:0}
   .topo--menu .topo__menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .js .topo__links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.3rem 1rem 1rem;background:var(--preto);border-bottom:1px solid rgba(245,245,245,.08)}
-  .js .topo--menu .topo__links{display:flex}
-  .js .topo__links a{width:100%;min-height:48px;font-size:.95rem;border-top:1px solid rgba(245,245,245,.08)}
-  .js .topo__links a::after{bottom:10px;right:auto;width:28px}
+  /* as opções abrem para o lado, saindo do botão */
+  .js .topo__links{order:1;margin-left:auto;gap:.1rem;max-width:0;opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;transition:max-width .4s ease,opacity .3s ease,visibility 0s .4s}
+  .js .topo--menu .topo__links{max-width:340px;opacity:1;visibility:visible;transition-delay:0s}
+  .js .topo__links a{padding:0 .3rem;font-size:.66rem;letter-spacing:.03em}
+  .js .topo__links a::after{left:.3rem;right:.3rem;bottom:8px}
 }
 
 /* ---------- hero (faixa escura) ---------- */
