@@ -133,7 +133,7 @@ a{color:inherit}
    Tudo em cqw: o card escala inteiro junto com a largura dele. */
 .produto{container-type:inline-size;--cartao-bg:#fff;--texto-card:var(--preto);--desc-card:#5e5e5e;--tile-bg:#f4f4f4;--cesta-bg:var(--amarelo);--cesta-cor:var(--preto);--cesta-sombra:rgba(255,196,0,.5);
   filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.07))}
-.produto--destaque,.produto--ativo,.produto:hover,.produto:focus-within{--cartao-bg:var(--amarelo);--desc-card:rgba(8,9,9,.82);--tile-bg:rgba(255,255,255,.45);--cesta-bg:var(--preto);--cesta-cor:var(--amarelo);--cesta-sombra:rgba(8,9,9,.3)}
+.produto--destaque,.produto--ativo{--cartao-bg:var(--amarelo);--desc-card:rgba(8,9,9,.82);--tile-bg:rgba(255,255,255,.45);--cesta-bg:var(--preto);--cesta-cor:var(--amarelo);--cesta-sombra:rgba(8,9,9,.3)}
 .cartao{position:relative;height:100%;min-height:68cqw;padding:38.5cqw 7.7cqw 6.5cqw;color:var(--texto-card)}
 /* parte de cima, com o canto inclinado */
 .cartao::before{content:"";position:absolute;top:0;left:0;right:0;height:36cqw;background:var(--cartao-bg);transition:background .2s;
@@ -224,11 +224,12 @@ body.com-barra{padding-bottom:5.5rem}
 @media (max-width:599px){
   .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem .8rem}
   .cartao{display:flex;flex-direction:column;padding-bottom:.8rem}
-  .cartao__preco{position:static!important;display:inline-grid;align-self:flex-start;min-width:0;height:auto;padding:.3rem .6rem .25rem;border-radius:6px;font-size:1.3rem;margin-bottom:.4rem}
-  .produto__nome{font-size:.95rem;padding:0;min-height:0}
+  .cartao__preco{position:static!important;display:inline-grid;align-self:center;min-width:0;height:auto;padding:.3rem .6rem .25rem;border-radius:6px;font-size:1.3rem;margin-bottom:.4rem}
+  .produto__nome{font-size:.95rem;padding:0;min-height:0;text-align:center}
   .cartao__rodape{flex-direction:column;align-items:stretch;gap:.4rem;margin-top:auto;padding-top:.3rem}
   .produto__desc{font-size:.8rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .produto__acao{align-self:flex-end}
+  .produto__acao{align-self:center}
+  .produto__desc{text-align:center}
   .cartao .stepper{gap:.2rem}
 }
 
