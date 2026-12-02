@@ -315,7 +315,7 @@ body.com-barra{padding-bottom:5.5rem}
 /* ---------- foto do produto (abre ao clicar no card) ---------- */
 .produto{cursor:pointer}
 .produto__acao{cursor:default}
-.foto-produto{width:min(94vw,560px);max-height:92vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--preto);overflow:auto}
+.foto-produto{margin:auto;width:min(94vw,560px);max-height:92vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--preto);overflow:auto}
 .foto-produto::backdrop{background:rgba(0,0,0,.6)}
 .foto-produto img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#f3f3f3}
 .foto-produto__info{padding:1.1rem 1.3rem 1.3rem}
