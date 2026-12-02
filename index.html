@@ -133,6 +133,17 @@
     <span id="barra-sacola-texto"></span> <span aria-hidden="true">→</span>
   </button>
 
+  <dialog class="foto-produto" id="foto-produto" aria-labelledby="fp-nome">
+    <button type="button" class="foto-produto__fechar" data-fechar-foto aria-label="Fechar foto">×</button>
+    <img id="fp-img" alt="">
+    <div class="foto-produto__info">
+      <h2 id="fp-nome"></h2>
+      <p class="foto-produto__preco" id="fp-preco"></p>
+      <p id="fp-desc"></p>
+      <button type="button" class="btn btn--amarelo btn--cheio" id="fp-add">Adicionar ao pedido</button>
+    </div>
+  </dialog>
+
   <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
     <form id="sacola-form" class="sacola__form">
       <header class="sacola__cab">
