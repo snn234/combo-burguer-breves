@@ -35,7 +35,7 @@ window.PRODUTOS = [
   },
   {
     id: 'burguer-riacho-doce', categoria: 'burguers', nome: 'Burguer Riacho Doce', preco: 22.00,
-    foto: 'assets/burguer-riacho-doce-recorte-p.webp', fotoG: 'assets/burguer-riacho-doce-recorte-g.webp', ajuste: 'recorte', dim: [1000, 716], larg: [560, 1000], // foto enviada pelo Magno, recortada do fundo
+    foto: 'assets/burguer-riacho-doce-v3-p.webp', fotoG: 'assets/burguer-riacho-doce-v3-g.webp', ajuste: 'recorte', dim: [1000, 686], larg: [560, 1000], // foto enviada pelo Magno, recortada do fundo
     descricao: 'Pão brioche, 100g de carne defumada, queijo muçarela, alface, tomate, pepino agridoce, cebola salteada e maionese caseira.'
   },
   {
