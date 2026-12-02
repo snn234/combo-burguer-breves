@@ -270,12 +270,6 @@ body.com-barra{padding-bottom:5.5rem}
 
 /* ---------- animações (só para quem não pediu menos movimento) ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .hero__prato,.hero__sub{transition:opacity .24s ease,scale .24s ease,translate .24s ease}
-  .hero__prato.saindo{opacity:0;scale:.9;translate:-30px 0}
-  .hero__prato.entrando{opacity:0;scale:.9;translate:30px 0}
-  .hero__sub.saindo{opacity:0;translate:-12px 0}
-  .hero__sub.entrando{opacity:0;translate:12px 0}
-  .hero__prato.sem-anim,.hero__sub.sem-anim{transition:none}
   @keyframes subir{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
   @keyframes entrar{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
   @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}

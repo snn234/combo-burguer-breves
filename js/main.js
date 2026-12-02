@@ -291,28 +291,43 @@
   var inicial = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), sizes: img.getAttribute('sizes'), alt: img.alt, w: img.width, h: img.height, nome: nome.textContent };
   var atual = 0, timer = null, pausado = false;
 
-  var animar = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var troca = 0;
+  var animar = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !!img.animate;
+  var troca = 0, ativas = [];
+  // carrega todas as fotos antes: a troca fica instantânea, sem esperar download
+  botoes.forEach(function (bt) {
+    var q = (window.PRODUTOS || []).filter(function (x) { return x.id === bt.dataset.hero; })[0];
+    if (q) [q.foto, q.fotoG].forEach(function (u) { if (u) { var im = new Image(); im.src = u; } });
+  });
+  function mover(el, de, para, ms, ease) {
+    return el.animate([de, para], { duration: ms, easing: ease, fill: 'forwards' });
+  }
   function mostrar(i) {
     var novo = (i + botoes.length) % botoes.length;
-    if (novo === atual && troca) return;
+    if (novo === atual) return;
     atual = novo;
-    var n = ++troca;
     botoes.forEach(function (o, k) { o.setAttribute('aria-pressed', k === atual ? 'true' : 'false'); });
     if (!animar) { aplicar(); return; }
-    img.classList.add('saindo'); nome.classList.add('saindo');
-    setTimeout(function () {
-      if (n !== troca) return; // outra troca começou: ela cuida da animação
+    var n = ++troca;
+    ativas.forEach(function (x) { x.cancel(); });
+    var normal = { opacity: 1, scale: 1, translate: '0 0' };
+    var saiu = { opacity: 0, scale: .94, translate: '-24px 0' };
+    var veio = { opacity: 0, scale: .94, translate: '24px 0' };
+    var s1 = mover(img, normal, saiu, 200, 'cubic-bezier(.4,0,1,1)');
+    var s2 = mover(nome, normal, saiu, 200, 'cubic-bezier(.4,0,1,1)');
+    ativas = [s1, s2];
+    s1.finished.then(function () {
+      if (n !== troca) return;
       aplicar();
-      img.classList.add('sem-anim', 'entrando'); nome.classList.add('sem-anim', 'entrando');
-      img.classList.remove('saindo'); nome.classList.remove('saindo');
-      var pronto = function () {
+      var pronto = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      return pronto.then(function () {
         if (n !== troca) return;
-        void img.offsetWidth;
-        img.classList.remove('sem-anim', 'entrando'); nome.classList.remove('sem-anim', 'entrando');
-      };
-      if (img.decode) img.decode().then(pronto, pronto); else pronto();
-    }, 240);
+        var e1 = mover(img, veio, normal, 360, 'cubic-bezier(.2,.8,.2,1)');
+        var e2 = mover(nome, veio, normal, 360, 'cubic-bezier(.2,.8,.2,1)');
+        s1.cancel(); s2.cancel();
+        ativas = [e1, e2];
+        e1.finished.then(function () { if (n === troca) { e1.cancel(); e2.cancel(); } }, function () {});
+      });
+    }, function () {});
   }
   function aplicar() {
     var id = botoes[atual].dataset.hero;
