@@ -223,7 +223,7 @@ body.com-barra{padding-bottom:5.5rem}
 @media (min-width:900px){
   .topo{padding:.4rem 2rem}
   .topo__barra{position:relative}
-  .topo__links{gap:2.2rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+  .topo__links{gap:2.2rem}
   .topo__links a{font-size:.9rem;letter-spacing:.1em}
   .hero-fundo{padding-top:5rem}
   .hero{min-height:820px;padding:2rem 2rem 4rem;text-align:left}
