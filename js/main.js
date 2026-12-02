@@ -280,3 +280,48 @@
     }).observe(texto, { childList: true, characterData: true, subtree: true });
   }
 })();
+
+/* ---------- Hero: combos em destaque (troca sozinha com o tempo; setas e losangos também) ---------- */
+(function () {
+  'use strict';
+  var img = document.getElementById('hero-prato');
+  var nome = document.getElementById('hero-nome');
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-hero]'));
+  if (!img || !nome || !botoes.length) return;
+  var inicial = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), sizes: img.getAttribute('sizes'), alt: img.alt, w: img.width, h: img.height, nome: nome.textContent };
+  var atual = 0, timer = null, pausado = false;
+
+  function mostrar(i) {
+    atual = (i + botoes.length) % botoes.length;
+    var id = botoes[atual].dataset.hero;
+    var p = (window.PRODUTOS || []).filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
+    botoes.forEach(function (o, n) { o.setAttribute('aria-pressed', n === atual ? 'true' : 'false'); });
+    if (p.ajuste === 'recorte') {
+      img.src = inicial.src; img.setAttribute('srcset', inicial.srcset); img.setAttribute('sizes', inicial.sizes);
+      img.width = inicial.w; img.height = inicial.h; img.alt = inicial.alt; nome.textContent = inicial.nome;
+      img.classList.remove('hero__prato--foto');
+    } else {
+      img.removeAttribute('srcset'); img.removeAttribute('sizes');
+      img.src = p.foto; img.width = 480; img.height = 320; img.alt = p.nome + ' do Combos Burguer';
+      nome.textContent = p.nome.split('· ')[1] || p.nome;
+      img.classList.add('hero__prato--foto');
+    }
+  }
+  function agendar() {
+    clearInterval(timer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // sem troca automática para quem pede menos movimento
+    timer = setInterval(function () { if (!pausado && !document.hidden) mostrar(atual + 1); }, 5000);
+  }
+
+  botoes.forEach(function (b, i) { b.addEventListener('click', function () { mostrar(i); agendar(); }); });
+  document.querySelectorAll('.hero__seta').forEach(function (b) {
+    b.addEventListener('click', function () { mostrar(atual + Number(b.dataset.dir)); agendar(); });
+  });
+  var area = document.querySelector('.hero__info');
+  if (area) {
+    ['mouseenter', 'focusin'].forEach(function (ev) { area.addEventListener(ev, function () { pausado = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { area.addEventListener(ev, function () { pausado = false; }); });
+  }
+  agendar();
+})();

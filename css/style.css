@@ -66,6 +66,18 @@ a{color:inherit}
 .hero__produto{font:400 clamp(2.2rem,8vw,3rem)/1 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
 .hero__sub{margin-top:.3rem;color:var(--amarelo);font:400 1.35rem/1.2 var(--frase)}
 .hero__desc{margin-top:.6rem}
+.hero__opcoes{display:flex;gap:.9rem;align-items:center;justify-content:center;margin-top:.7rem}
+.hero__seta{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid rgba(245,245,245,.5);background:rgba(245,245,245,.06);color:var(--branco);cursor:pointer;transition:border-color .15s,color .15s}
+.hero__seta:hover,.hero__seta:focus-visible{border-color:var(--amarelo);color:var(--amarelo)}
+.hero__losangos{display:flex;align-items:center}
+.hero__losangos button{position:relative;width:32px;height:44px;background:none;border:0;cursor:pointer}
+.hero__losangos button::before{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);border:1.5px solid rgba(245,245,245,.6);transition:background .2s,border-color .2s,width .2s,height .2s}
+.hero__losangos button:hover::before{border-color:var(--amarelo)}
+.hero__losangos button[aria-pressed="true"]::before{width:12px;height:12px;background:var(--amarelo);border-color:var(--amarelo)}
+.hero__prato--foto{width:min(88vw,520px);aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin-top:1.2rem}
+.hero__ver{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;margin-top:.4rem;color:var(--branco);text-decoration:none;font:500 .85rem var(--texto);text-transform:uppercase;letter-spacing:.1em;transition:color .15s,gap .15s}
+.hero__ver span{color:var(--amarelo);font-size:1.2rem}
+.hero__ver:hover,.hero__ver:focus-visible{color:var(--amarelo);gap:.9rem}
 .hero__compra .btn--amarelo{background:none;color:var(--branco);border:0;border-radius:0;min-height:44px;font:400 1.3rem var(--titulo);letter-spacing:.1em;padding:.5rem 0 .3rem;gap:.8rem;transition:color .15s,gap .15s}
 .hero__compra .btn--amarelo .btn__seta{color:var(--amarelo);font-size:1.7rem}
 .hero__compra .btn--amarelo:hover{color:var(--amarelo);gap:1.1rem}
@@ -222,6 +234,8 @@ body.com-barra{padding-bottom:5.5rem}
   .hero__status{display:block;width:max-content;margin-inline:auto}
   .hero__palco{--prato:640px;text-align:center}
   .hero__prato{margin-top:calc(var(--prato) * -.2)}
+  .hero__opcoes{justify-content:flex-start;gap:.5rem}
+  .hero__prato--foto{width:520px;margin-top:calc(var(--prato) * -.05)}
   .hero__info{position:absolute;left:2rem;bottom:3.5rem;width:270px;margin:0;text-align:left;z-index:3}
   .hero__compra{justify-content:flex-start}
   .hero__social{display:flex;flex-direction:column;gap:.2rem;position:absolute;left:2rem;top:30%;z-index:3}

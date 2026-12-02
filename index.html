@@ -51,7 +51,7 @@
           <span class="hero__palavra">Combos</span>
           <span class="hero__faixa"> Burguer</span>
         </h1>
-        <img class="hero__prato" src="assets/combo-1-recorte-g.webp"
+        <img class="hero__prato" id="hero-prato" src="assets/combo-1-recorte-g.webp"
              srcset="assets/combo-1-recorte-p.webp 560w, assets/combo-1-recorte-g.webp 1000w"
              sizes="(min-width:900px) 640px, 94vw" width="1000" height="668"
              alt="Combo 1 do Combos Burguer: hambúrguer com muçarela e calabresa, batata frita, calabresa e salgados">
@@ -59,12 +59,13 @@
 
       <div class="hero__info">
         <h2 class="hero__produto">Combo 1</h2>
-        <p class="hero__sub">Muçarela e calabresa</p>
-        <p class="hero__desc">Carne defumada no pão brioche, com batata, salgados e maionese caseira.</p>
-        <div class="hero__compra">
-          <span class="preco preco--grande">R$ 37,00</span>
-          <button type="button" class="btn btn--amarelo" data-add="combo-1-mucarela-calabresa"><span class="btn__txt">Adicionar</span> <span class="btn__seta" aria-hidden="true">+</span></button>
+        <p class="hero__sub" id="hero-nome" aria-live="polite">Muçarela e calabresa</p>
+        <div class="hero__opcoes" role="group" aria-label="Combos em destaque">
+          <button type="button" class="hero__seta" data-dir="-1" aria-label="Combo anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span class="hero__losangos"><button type="button" aria-pressed="true" data-hero="combo-1-mucarela-calabresa" aria-label="Combo 1, muçarela e calabresa"></button><button type="button" aria-pressed="false" data-hero="combo-1-queijo-salada" aria-label="Combo 1, queijo e salada"></button><button type="button" aria-pressed="false" data-hero="combo-1-salada-da-casa" aria-label="Combo 1, salada da casa"></button></span>
+          <button type="button" class="hero__seta" data-dir="1" aria-label="Próximo combo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+        <a class="hero__ver" href="#cardapio">Ver no catálogo <span aria-hidden="true">→</span></a>
       </div>
 
       <ul class="hero__social" aria-label="Redes">
@@ -80,7 +81,6 @@
       <header class="compra__cab">
         <h2 id="compra-titulo">Monte seu pedido</h2>
         <svg class="traco" viewBox="0 0 220 14" width="220" height="14" aria-hidden="true" preserveAspectRatio="none"><path d="M3 9 C 40 2, 70 12, 110 6 S 190 3, 217 8" fill="none" stroke="#FFC400" stroke-width="5" stroke-linecap="round"/></svg>
-        <p>Escolha, adicione e mande pelo WhatsApp. Somente delivery, todos os dias das 19h às 23h.</p>
         <nav class="compra__abas" aria-label="Categorias do cardápio">
           <a href="#combos">Combos</a>
           <a href="#burguers">Burguers</a>
