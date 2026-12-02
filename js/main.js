@@ -248,7 +248,9 @@
   'use strict';
   var topo = document.querySelector('.topo');
   if (topo) {
-    var rolar = function () { topo.classList.toggle('topo--rolou', window.scrollY > 8); };
+    var rolar = function () {
+      topo.classList.toggle('topo--rolou', window.scrollY > 8);
+    };
     window.addEventListener('scroll', rolar, { passive: true });
     rolar();
   }
