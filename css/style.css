@@ -145,15 +145,15 @@ a{color:inherit}
 
 .cartao__foto{position:absolute;z-index:2;display:flex;align-items:flex-end}
 .cartao__foto img{width:100%;height:100%}
-.cartao__foto--recorte{left:3cqw;top:-7cqw;width:60cqw;height:41cqw}
-.cartao__foto--recorte img{object-fit:contain;object-position:left bottom;filter:drop-shadow(0 2.5cqw 2cqw rgba(0,0,0,.28))}
+.cartao__foto--recorte{left:50%;top:-9cqw;width:68cqw;height:44cqw;transform:translateX(-50%)}
+.cartao__foto--recorte img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2.5cqw 2cqw rgba(0,0,0,.28))}
 /* foto retangular (provisória): vira moldura arredondada até chegar o recorte sem fundo */
-.cartao__foto--moldura{left:6cqw;top:3cqw;width:50cqw;height:31cqw}
+.cartao__foto--moldura{left:50%;top:3cqw;width:56cqw;height:31cqw;transform:translateX(-50%)}
 .cartao__foto--moldura img{object-fit:cover;border-radius:3.5cqw;box-shadow:0 1.5cqw 3cqw rgba(0,0,0,.25)}
 
-.cartao__preco{position:absolute!important;right:4.5cqw;top:17.5cqw;min-width:26cqw;height:16cqw;padding:0 2.2cqw;display:grid;place-items:center;
+.cartao__preco{position:absolute!important;right:5cqw;top:38cqw;min-width:0;height:auto;padding:2.2cqw 3cqw 1.8cqw;display:grid;place-items:center;
   background:var(--tile-bg);border-radius:2.6cqw;font:400 7.4cqw/1 var(--titulo);letter-spacing:.02em;white-space:nowrap}
-.produto__nome{font:800 6cqw/1.2 var(--texto);padding-right:2cqw}
+.produto__nome{font:800 6cqw/1.2 var(--texto);padding-right:30cqw;min-height:13cqw}
 .cartao__rodape{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw;margin-top:2.6cqw}
 .produto__desc{flex:1;font-size:max(.95rem,4cqw);line-height:1.5;color:var(--desc-card)}
 .produto__acao{flex:none}
@@ -225,7 +225,7 @@ body.com-barra{padding-bottom:5.5rem}
   .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem .8rem}
   .cartao{display:flex;flex-direction:column;padding-bottom:.8rem}
   .cartao__preco{position:static!important;display:inline-grid;align-self:flex-start;min-width:0;height:auto;padding:.3rem .6rem .25rem;border-radius:6px;font-size:1.3rem;margin-bottom:.4rem}
-  .produto__nome{font-size:.95rem;padding:0}
+  .produto__nome{font-size:.95rem;padding:0;min-height:0}
   .cartao__rodape{flex-direction:column;align-items:stretch;gap:.4rem;margin-top:auto;padding-top:.3rem}
   .produto__desc{font-size:.8rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .produto__acao{align-self:flex-end}
