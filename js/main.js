@@ -291,17 +291,40 @@
   var inicial = { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), sizes: img.getAttribute('sizes'), alt: img.alt, w: img.width, h: img.height, nome: nome.textContent };
   var atual = 0, timer = null, pausado = false;
 
+  var animar = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var troca = 0;
   function mostrar(i) {
-    atual = (i + botoes.length) % botoes.length;
+    var novo = (i + botoes.length) % botoes.length;
+    if (novo === atual && troca) return;
+    atual = novo;
+    var n = ++troca;
+    botoes.forEach(function (o, k) { o.setAttribute('aria-pressed', k === atual ? 'true' : 'false'); });
+    if (!animar) { aplicar(); return; }
+    img.classList.add('saindo'); nome.classList.add('saindo');
+    setTimeout(function () {
+      if (n !== troca) return; // outra troca começou: ela cuida da animação
+      aplicar();
+      img.classList.add('sem-anim', 'entrando'); nome.classList.add('sem-anim', 'entrando');
+      img.classList.remove('saindo'); nome.classList.remove('saindo');
+      var pronto = function () {
+        if (n !== troca) return;
+        void img.offsetWidth;
+        img.classList.remove('sem-anim', 'entrando'); nome.classList.remove('sem-anim', 'entrando');
+      };
+      if (img.decode) img.decode().then(pronto, pronto); else pronto();
+    }, 240);
+  }
+  function aplicar() {
     var id = botoes[atual].dataset.hero;
     var p = (window.PRODUTOS || []).filter(function (x) { return x.id === id; })[0];
     if (!p) return;
     botoes.forEach(function (o, n) { o.setAttribute('aria-pressed', n === atual ? 'true' : 'false'); });
     img.classList.remove('hero__prato--alto');
     if (p.ajuste === 'recorte' && p.id !== 'combo-1-mucarela-calabresa') {
-      img.src = p.foto; img.setAttribute('srcset', p.foto + ' 520w, ' + p.fotoG + ' 900w'); img.setAttribute('sizes', '(min-width:900px) 460px, 76vw');
-      img.width = 900; img.height = 944; img.alt = p.nome + ' do Combos Burguer'; nome.textContent = p.nome;
-      img.classList.remove('hero__prato--foto'); img.classList.add('hero__prato--alto');
+      var dim = p.dim || [1000, 700], alto = dim[0] / dim[1] < 1.2;
+      img.src = p.foto; img.setAttribute('srcset', p.foto + ' ' + (p.larg || [520, 900])[0] + 'w, ' + p.fotoG + ' ' + (p.larg || [520, 900])[1] + 'w'); img.setAttribute('sizes', alto ? '(min-width:900px) 460px, 76vw' : '(min-width:900px) 640px, 94vw');
+      img.width = dim[0]; img.height = dim[1]; img.alt = p.nome + ' do Combos Burguer'; nome.textContent = (p.nome.split('· ')[1] || p.nome);
+      img.classList.remove('hero__prato--foto'); img.classList.toggle('hero__prato--alto', alto);
     } else if (p.ajuste === 'recorte') {
       img.src = inicial.src; img.setAttribute('srcset', inicial.srcset); img.setAttribute('sizes', inicial.sizes);
       img.width = inicial.w; img.height = inicial.h; img.alt = inicial.alt; nome.textContent = inicial.nome;
