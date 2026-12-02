@@ -40,7 +40,7 @@ a{color:inherit}
 .topo__barra{max-width:1200px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--branco)}
 .topo__logo img{width:48px;height:48px;border-radius:50%;display:block}
 .topo__links{display:flex;list-style:none;gap:.85rem}
-.topo__links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:400 .95rem var(--titulo);text-transform:uppercase;letter-spacing:.05em}
+.topo__links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font:500 .8rem var(--texto);text-transform:uppercase;letter-spacing:.08em}
 .topo__links a:hover,.topo__links a[aria-current="true"]{color:var(--amarelo)}
 
 /* ---------- hero (faixa escura) ---------- */
@@ -64,7 +64,7 @@ a{color:inherit}
 .hero__produto{font:400 clamp(2.2rem,8vw,3rem)/1 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
 .hero__sub{margin-top:.3rem;color:var(--amarelo);font:400 1.35rem/1.2 var(--frase)}
 .hero__desc{margin-top:.6rem}
-.hero__compra .btn--amarelo{background:none;color:var(--branco);border:0;border-bottom:3px solid var(--amarelo);border-radius:0;min-height:44px;font:400 1.3rem var(--titulo);letter-spacing:.1em;padding:.5rem 0 .3rem;gap:.8rem;transition:color .15s,gap .15s}
+.hero__compra .btn--amarelo{background:none;color:var(--branco);border:0;border-radius:0;min-height:44px;font:400 1.3rem var(--titulo);letter-spacing:.1em;padding:.5rem 0 .3rem;gap:.8rem;transition:color .15s,gap .15s}
 .hero__compra .btn--amarelo .btn__seta{color:var(--amarelo);font-size:1.7rem}
 .hero__compra .btn--amarelo:hover{color:var(--amarelo);gap:1.1rem}
 .hero__produto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -78,7 +78,8 @@ a{color:inherit}
 /* ---------- seção de compra (fundo claro) ---------- */
 .compra{padding:3.5rem max(1rem,calc((100% - 1100px)/2)) 2rem;scroll-margin-top:3rem}
 .compra__cab{text-align:center}
-.compra__cab h2{font:400 clamp(2.6rem,11vw,5rem)/1 var(--titulo);text-transform:uppercase}
+@font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/lilita-one.woff2) format('woff2')}
+.compra__cab h2{font:400 clamp(2.4rem,10vw,4.4rem)/1.1 'Lilita One',var(--titulo);letter-spacing:.01em}
 .traco{display:block;margin:.4rem auto 0;width:min(220px,50%);height:auto}
 .compra__cab p{margin-top:.8rem;max-width:42ch;margin-inline:auto}
 .compra__abas{position:sticky;top:5.4rem;z-index:10;display:flex;justify-content:center;gap:.6rem;margin:1.2rem auto 0;width:max-content;max-width:100%;
@@ -177,18 +178,16 @@ body.com-barra{padding-bottom:5.5rem}
 /* ---------- rodapé (escuro) ---------- */
 .rodape{background:var(--preto);color:var(--branco);padding:3rem max(1.2rem,calc((100% - 1100px)/2)) 1.6rem;text-align:center}
 .rodape__grade{display:grid;gap:2.2rem;padding-bottom:2.2rem}
-.rodape h2{font:400 1.5rem var(--titulo);text-transform:uppercase;letter-spacing:.06em;color:var(--amarelo);margin-bottom:.5rem}
+.rodape h2{font:500 1.05rem var(--texto);text-transform:uppercase;letter-spacing:.12em;color:var(--branco);margin-bottom:.5rem}
 .rodape p{color:rgba(245,245,245,.82)}
 .rodape a{color:var(--branco);font-weight:700;text-underline-offset:4px}
 .rodape a:hover{color:var(--amarelo)}
 .rodape__marca img{margin:0 auto .6rem;border-radius:50%}
-.rodape__nome{font:400 1.7rem/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.04em;color:var(--branco)!important}
+.rodape__nome{font:500 1.25rem/1.2 var(--texto);text-transform:uppercase;letter-spacing:.1em;color:var(--branco)!important}
 .rodape__botoes{display:grid;gap:.7rem;width:max-content;max-width:100%;margin-inline:auto}
 .rodape__zap,.rodape__insta{display:flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:.4rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:800}
-.rodape__zap{background:var(--amarelo);color:var(--preto)!important}
-.rodape__zap:hover{background:#ffd23d;color:var(--preto)!important}
-.rodape__insta{border:2px solid rgba(245,245,245,.5);color:var(--branco)}
-.rodape__insta:hover{border-color:var(--amarelo)}
+.rodape__zap,.rodape__insta{border:2px solid rgba(245,245,245,.5);color:var(--branco)!important}
+.rodape__zap:hover,.rodape__insta:hover{border-color:var(--amarelo)}
 .rodape__hora{font:400 2rem/1.1 var(--titulo);color:var(--branco)!important}
 .rodape__base{display:flex;flex-direction:column;align-items:center;gap:.2rem;border-top:1px solid rgba(245,245,245,.14);padding-top:1.2rem;font-size:.9rem}
 .rodape__nota{margin-top:.8rem;font-size:.8rem;opacity:.6}
@@ -215,7 +214,7 @@ body.com-barra{padding-bottom:5.5rem}
   .topo{padding:.4rem 2rem}
   .topo__barra{position:relative}
   .topo__links{gap:2rem;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-  .topo__links a{font-size:1.05rem;letter-spacing:.08em}
+  .topo__links a{font-size:.9rem;letter-spacing:.1em}
   .hero-fundo{padding-top:5rem}
   .hero{min-height:820px;padding:2rem 2rem 4rem;text-align:left}
   .hero__status{display:block;width:max-content;margin-inline:auto}
