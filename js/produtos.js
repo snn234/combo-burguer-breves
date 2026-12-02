@@ -10,7 +10,7 @@ window.CATEGORIAS = [
 window.PRODUTOS = [
   {
     id: 'combo-2', categoria: 'combos', nome: 'Combo 2', preco: 55.00,
-    foto: 'assets/produtos/combo-2.jpg',
+    foto: 'assets/combo-2-recorte-p.webp', fotoG: 'assets/combo-2-recorte-g.webp', ajuste: 'recorte', // foto sem fundo (enviada pelo Magno)
     descricao: '2 burguers no pão brioche, 100g de carne defumada cada: um com queijo muçarela, alface, tomate, pepino agridoce, cebola salteada e maionese caseira; outro com salada da casa e maionese caseira. Com batata, calabresa e salgados.'
   },
   {
@@ -35,7 +35,7 @@ window.PRODUTOS = [
   },
   {
     id: 'burguer-riacho-doce', categoria: 'burguers', nome: 'Burguer Riacho Doce', preco: 22.00,
-    foto: 'assets/produtos/burguer-riacho-doce.jpg',
+    foto: 'assets/produtos/burguer-riacho-doce.jpg', fotoG: 'assets/produtos/burguer-riacho-doce-g.jpg', // foto enviada pelo Magno (com fundo escuro)
     descricao: 'Pão brioche, 100g de carne defumada, queijo muçarela, alface, tomate, pepino agridoce, cebola salteada e maionese caseira.'
   },
   {

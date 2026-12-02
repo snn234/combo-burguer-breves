@@ -297,14 +297,20 @@
     var p = (window.PRODUTOS || []).filter(function (x) { return x.id === id; })[0];
     if (!p) return;
     botoes.forEach(function (o, n) { o.setAttribute('aria-pressed', n === atual ? 'true' : 'false'); });
-    if (p.ajuste === 'recorte') {
+    img.classList.remove('hero__prato--alto');
+    if (p.ajuste === 'recorte' && p.id !== 'combo-1-mucarela-calabresa') {
+      img.src = p.foto; img.setAttribute('srcset', p.foto + ' 520w, ' + p.fotoG + ' 900w'); img.setAttribute('sizes', '(min-width:900px) 460px, 76vw');
+      img.width = 900; img.height = 944; img.alt = p.nome + ' do Combos Burguer'; nome.textContent = p.nome;
+      img.classList.remove('hero__prato--foto'); img.classList.add('hero__prato--alto');
+    } else if (p.ajuste === 'recorte') {
       img.src = inicial.src; img.setAttribute('srcset', inicial.srcset); img.setAttribute('sizes', inicial.sizes);
       img.width = inicial.w; img.height = inicial.h; img.alt = inicial.alt; nome.textContent = inicial.nome;
       img.classList.remove('hero__prato--foto');
     } else {
-      img.removeAttribute('srcset'); img.removeAttribute('sizes');
-      img.src = p.foto; img.width = 480; img.height = 320; img.alt = p.nome + ' do Combos Burguer';
+      img.alt = p.nome + ' do Combos Burguer';
       nome.textContent = p.nome.split('· ')[1] || p.nome;
+      img.src = p.fotoG || p.foto; img.removeAttribute('srcset'); img.removeAttribute('sizes');
+      img.width = 900; img.height = 600;
       img.classList.add('hero__prato--foto');
     }
   }
