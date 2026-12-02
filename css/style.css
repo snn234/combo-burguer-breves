@@ -45,6 +45,20 @@ a{color:inherit}
 .topo__links a:hover,.topo__links a[aria-current="true"]{color:var(--branco)}
 .topo__links a:hover::after,.topo__links a[aria-current="true"]::after{transform:scaleX(1)}
 
+/* menu em botão no celular */
+.topo__menu{display:none}
+@media (max-width:899px){
+  .js .topo__menu{display:grid;align-content:center;gap:5px;width:48px;height:48px;padding:0 12px;background:none;border:0;cursor:pointer}
+  .topo__menu span{display:block;height:2px;background:var(--branco);border-radius:2px;transition:transform .2s,opacity .2s}
+  .topo--menu .topo__menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .topo--menu .topo__menu span:nth-child(2){opacity:0}
+  .topo--menu .topo__menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .js .topo__links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.3rem 1rem 1rem;background:var(--preto);border-bottom:1px solid rgba(245,245,245,.08)}
+  .js .topo--menu .topo__links{display:flex}
+  .js .topo__links a{width:100%;min-height:48px;font-size:.95rem;border-top:1px solid rgba(245,245,245,.08)}
+  .js .topo__links a::after{bottom:10px;right:auto;width:28px}
+}
+
 /* ---------- hero (faixa escura) ---------- */
 .hero-fundo{position:relative;background:var(--preto);color:var(--branco);padding-top:4.4rem}
 /* borda ondulada (ondas longas, como a alface do hambúrguer) entre a hero e o cardápio */
@@ -96,6 +110,10 @@ a{color:inherit}
 @font-face{font-family:'Lilita One';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/lilita-one.woff2) format('woff2')}
 .compra__cab h2{font:400 clamp(2.4rem,10vw,4.4rem)/1.1 'Lilita One',var(--titulo);letter-spacing:.01em}
 .traco{display:block;margin:.4rem auto 0;width:min(220px,50%);height:auto}
+.passos{list-style:none;display:flex;flex-direction:column;align-items:center;gap:.5rem;margin:1.1rem auto 0;padding:0;font:500 .95rem var(--texto);color:#333}
+.passos li{display:flex;align-items:center;gap:.6rem}
+.passos b{flex:none;color:var(--preto);font:400 1.3rem/1 var(--titulo)}
+@media (min-width:760px){.passos{flex-direction:row;justify-content:center;gap:1.8rem}}
 .compra__cab p{margin-top:.8rem;max-width:42ch;margin-inline:auto}
 .compra__abas{position:sticky;top:5.4rem;z-index:10;display:flex;justify-content:center;gap:.6rem;margin:1.2rem auto 0;width:max-content;max-width:100%;
   padding:.4rem;background:#f3f3f3;border-radius:999px}

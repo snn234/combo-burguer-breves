@@ -32,7 +32,8 @@
         <!-- LOGO PROVISÓRIA (baixa resolução). Trocar pelo arquivo original do cliente. -->
         <img src="assets/logo-provisoria.png" width="56" height="56" alt="Combos Burguer Delivery">
       </a>
-      <ul class="topo__links">
+      <button type="button" class="topo__menu" id="botao-menu" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <ul class="topo__links" id="menu-links">
         <li><a href="#inicio">Início</a></li>
         <li><a href="#combos">Combos</a></li>
         <li><a href="#burguers">Burguers</a></li>
@@ -81,6 +82,11 @@
       <header class="compra__cab">
         <h2 id="compra-titulo">Monte seu pedido</h2>
         <svg class="traco" viewBox="0 0 220 14" width="220" height="14" aria-hidden="true" preserveAspectRatio="none"><path d="M3 9 C 40 2, 70 12, 110 6 S 190 3, 217 8" fill="none" stroke="#FFC400" stroke-width="5" stroke-linecap="round"/></svg>
+        <ol class="passos" aria-label="Como pedir">
+          <li><b>1</b> Escolha seu lanche</li>
+          <li><b>2</b> Toque na cesta para adicionar</li>
+          <li><b>3</b> Envie o pedido pelo WhatsApp</li>
+        </ol>
         <nav class="compra__abas" aria-label="Categorias do cardápio">
           <a href="#combos">Combos</a>
           <a href="#burguers">Burguers</a>

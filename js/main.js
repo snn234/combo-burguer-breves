@@ -369,3 +369,21 @@
   }
   agendar();
 })();
+
+/* ---------- Menu do topo no celular: abre e fecha ---------- */
+(function () {
+  'use strict';
+  var topo = document.querySelector('.topo');
+  var botao = document.getElementById('botao-menu');
+  if (!topo || !botao) return;
+  function definir(aberto) {
+    topo.classList.toggle('topo--menu', aberto);
+    botao.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  }
+  botao.addEventListener('click', function () { definir(!topo.classList.contains('topo--menu')); });
+  topo.querySelectorAll('.topo__links a').forEach(function (a) { a.addEventListener('click', function () { definir(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') definir(false); });
+  document.addEventListener('click', function (e) { if (!topo.contains(e.target)) definir(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900) definir(false); });
+})();
