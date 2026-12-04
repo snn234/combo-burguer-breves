@@ -394,3 +394,41 @@
   }, { passive: true });
   window.addEventListener('resize', function () { if (window.innerWidth >= 900) definir(false); });
 })();
+
+/* ---------- Foto do produto: abre ao clicar no card (nome, preço, descrição e botão de adicionar) ---------- */
+(function () {
+  'use strict';
+  var raiz = document.getElementById('produtos');
+  var dlg = document.getElementById('foto-produto');
+  if (!raiz || !dlg) return;
+  var img = document.getElementById('fp-img');
+  var atual = null;
+  // teclado: a foto de cada card abre com Enter ou espaço
+  raiz.querySelectorAll('.cartao__foto').forEach(function (f) {
+    f.tabIndex = 0; f.setAttribute('role', 'button');
+    f.setAttribute('aria-label', 'Ver foto de ' + (f.querySelector('img') ? f.querySelector('img').alt : 'produto'));
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f.click(); } });
+  });
+  raiz.addEventListener('click', function (e) {
+    var card = e.target.closest('.produto');
+    if (!card || e.target.closest('.produto__acao')) return;
+    var p = (window.PRODUTOS || []).filter(function (x) { return x.id === card.dataset.id; })[0];
+    if (!p) return;
+    var cat = (window.CATEGORIAS || []).filter(function (x) { return x.id === p.categoria; })[0];
+    atual = card;
+    img.src = p.fotoG || p.foto;
+    img.alt = p.nome + ' do Combos Burguer';
+    document.getElementById('fp-cat').textContent = cat ? cat.titulo + ' · ' + cat.sub : '';
+    document.getElementById('fp-nome').textContent = p.nome;
+    document.getElementById('fp-preco').textContent = 'R$ ' + p.preco.toFixed(2).replace('.', ',');
+    document.getElementById('fp-desc').textContent = p.descricao;
+    dlg.showModal();
+  });
+  dlg.querySelector('[data-fechar-foto]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  document.getElementById('fp-add').addEventListener('click', function () {
+    var alvo = atual && (atual.querySelector('.cesta') || atual.querySelector('.stepper__btn:last-child'));
+    if (alvo) alvo.click();
+    dlg.close();
+  });
+})();

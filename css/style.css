@@ -326,7 +326,8 @@ body.com-barra{padding-bottom:5.5rem}
 .produto__acao{cursor:default}
 .foto-produto{margin:auto;width:min(94vw,560px);max-height:92vh;padding:0;border:0;border-radius:12px;background:#fff;color:var(--preto);overflow:auto}
 .foto-produto::backdrop{background:rgba(0,0,0,.6)}
-.foto-produto img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:#f3f3f3}
+.foto-produto img{display:block;width:100%;height:min(52vh,380px);object-fit:contain;padding:1.2rem;background:#f3f3f3}
+.foto-produto__cat{font:500 .75rem var(--texto);text-transform:uppercase;letter-spacing:.1em;color:#777;margin-bottom:.3rem}
 .foto-produto__info{padding:1.1rem 1.3rem 1.3rem}
 .foto-produto__info h2{font:800 1.3rem/1.2 var(--texto)}
 .foto-produto__preco{margin:.3rem 0 .6rem;font:400 1.9rem/1 var(--titulo)}
